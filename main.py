@@ -1,6 +1,6 @@
 import numpy as np
 import pandas as pd
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, jsonify
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 import json
@@ -79,6 +79,16 @@ def home():
 @app.route("/genres")
 def genres():
     return render_template('genres.html')
+
+@app.route("/all_movies")
+def all_movies():
+    return render_template('all_movies.html')
+
+@app.route("/api/all_movies")
+def api_all_movies():
+    data = pd.read_csv('movie_score.csv')
+    movies = data[['title', 'genres', 'weighted_score', 'count', 'mean']].to_dict('records')
+    return jsonify(movies)
 
 @app.route("/genre", methods = ['GET','POST'])
 def genre():
